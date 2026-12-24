@@ -2,17 +2,22 @@ name: Update kroak
 on:
   schedule: [{ cron: "17 */6 * * *" }]
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 jobs:
   update:
     runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
+      # GitHub pauses scheduled workflows after 60 days without activity. This resets the count.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
       - uses: actions/checkout@v7
       - run: ./update.sh
-        env: { GH_TOKEN: "${{ github.token }}" }
+      # Tested here, before the push: a push made with this token does not start test.yml.
       - run: |
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Update kroak to $(sed -n 's/^  version "\(.*\)"/\1/p' Formula/kroak.rb)"
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          ./test.sh
           git push

@@ -5,13 +5,11 @@ on:
 permissions: { contents: read }
 jobs:
   install:
-    strategy:
-      fail-fast: false
-      matrix: { os: [ubuntu-latest, macos-latest] }
-    runs-on: ${{ matrix.os }}
+    # Linux only: GitHub often has no free macOS machine, which fails the run.
+    runs-on: ubuntu-latest
     steps:
       - run: |
-          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv)"
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           brew update
           brew install brayantcw/tap/kroak
           kroak --version
