@@ -1,28 +1,28 @@
 class Kroak < Formula
   desc "Fast terminal UI for Kubernetes, built for big clusters"
   homepage "https://github.com/Brayantcw/kroak"
-  version "1.0.0"
+  version "1.1.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/Brayantcw/kroak/releases/download/v1.0.0/kroak-aarch64-apple-darwin.tar.gz"
-      sha256 "9b0216bc94e4dd6b684c75835c478eb18cf3bbfaed52ec41e672c9af31c11f3f"
+      url "https://github.com/Brayantcw/kroak/releases/download/v1.1.0/kroak-aarch64-apple-darwin.tar.gz"
+      sha256 "aa9cc33c731d925e41ab00f5a453a4568ad81b0ab43162d5110aa85926c6bdd8"
     end
     on_intel do
-      url "https://github.com/Brayantcw/kroak/releases/download/v1.0.0/kroak-x86_64-apple-darwin.tar.gz"
-      sha256 "47069f9c364d2bcb5afd002db084a37bb6fee1aef68d109383b7d57d97e6e0b7"
+      url "https://github.com/Brayantcw/kroak/releases/download/v1.1.0/kroak-x86_64-apple-darwin.tar.gz"
+      sha256 "cd159dc05516b2faf8554bd53cd9886443764719719e0e032c7a9c88101bb1be"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Brayantcw/kroak/releases/download/v1.0.0/kroak-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "05460fbc40ad35532dc867470ce43e6d593986b9004e78bcd9a848995d21f424"
+      url "https://github.com/Brayantcw/kroak/releases/download/v1.1.0/kroak-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "43589a90c02f15d7e2accb12ed75bd2e59212214279e797a21f498e0db83e798"
     end
     on_intel do
-      url "https://github.com/Brayantcw/kroak/releases/download/v1.0.0/kroak-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "a1f96a96ce76e3474790ba92736b8b2f6729b9a830a5b860dca9f5b1d2da24e1"
+      url "https://github.com/Brayantcw/kroak/releases/download/v1.1.0/kroak-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c152e27a85ef155efa22724fdfd254970ac2b58633d8e786a046e96b71ea51ed"
     end
   end
 
